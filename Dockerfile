@@ -1,5 +1,5 @@
-ARG IMAGE_ALPINE_VERSION=3.24.4
-ARG IMAGE_ALPINE_DIGEST=f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+ARG IMAGE_ALPINE_VERSION=3.25.0
+ARG IMAGE_ALPINE_DIGEST=69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 FROM docker.io/library/alpine:${IMAGE_ALPINE_VERSION}@sha256:${IMAGE_ALPINE_DIGEST} AS downloader
 
@@ -10,7 +10,7 @@ RUN set -e && \
     apk add --no-cache \
     ca-certificates=20261020-r0 \
     wget=1.25.0-r3 \
-    gnupg=2.4.9-r1
+    gnupg=2.5.22-r0
 
 RUN set -e && \
     rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
@@ -52,12 +52,12 @@ LABEL org.opencontainers.image.title="Forgejo. Beyond coding. We forge." \
 
 RUN set -e && \
     apk add --no-cache \
-    bash=5.3.9-r1 \
+    bash=5.3.9-r2 \
     ca-certificates=20261020-r0 \
-    git=2.54.1-r0 \
-    git-lfs=3.7.1-r2 \
-    gnupg=2.4.9-r1 \
-    openssh-client=10.3_p1-r2
+    git=2.56.1-r0 \
+    git-lfs=3.8.1-r1 \
+    gnupg=2.5.22-r0 \
+    openssh-client=10.6_p2-r0
 
 RUN set -e && \
     rm -rf /var/lib/apk/tmp/* /var/cache/apk/* /var/log/apk.log
